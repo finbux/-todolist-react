@@ -1,36 +1,64 @@
-import {useState} from "react";
-import {CirclePlus} from "lucide-react";
+import { Link } from 'react-router'
+import { ArrowLeft } from 'lucide-react'
 
-export default function TaskForm ({handleAdd}) {
+export default function TaskForm({ handleAdd }) {
+    const handleSubmit = async (formData) => {
+        const titleTask = formData.get('task')
+        const auteur = formData.get('auteur')
+        const description = formData.get('description')
 
-    const [newTask, setNewTask] = useState('')
+        if (titleTask.trim() === '') return
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (newTask.trim() === '') return
-        // On creer les champs
-        const id = new Date().getTime();
-        const nameTask = newTask;
-
-        //On ajoute l'object à la fonction add
-        const addTask = {id,nameTask}
-        handleAdd(addTask)
-        setNewTask('')
+        const id = crypto.randomUUID()
+        const task = { id, titleTask, auteur, description }
+        handleAdd(task)
     }
 
-    return(
+    return (
+        <div className="flex justify-center mt-5 px-3">
+            <div className="w-full max-w-md rounded-2xl p-6 bg-gradient-to-r from-violet-500 to-purple-500">
+                <Link to="/" className="inline-flex items-center gap-1 text-white text-sm mb-4 hover:underline">
+                    <ArrowLeft size={16} /> Retour
+                </Link>
 
-    <form onSubmit={handleSubmit}>
-        <div className="flex content-center gap-2">
-            <input className="
-            w-full rounded-lg border border-gray-300 px-4 py-2.5
-             text-white
-             focus:outline-none  placeholder-white focus:border-2
-             transition-shadow"
-            type="text" required placeholder="Ajouter une tache" value={newTask} onChange={(e) => setNewTask(e.target.value)} />
-            <button className="hover:cursor-pointer"><CirclePlus className="text-white"/></button>
+                <h1 className="text-2xl font-bold text-white mb-4">Ajouter une tâche</h1>
+
+                <form action={handleSubmit} className="flex flex-col gap-3">
+                    <div>
+                        <label htmlFor="title_task" className="block text-white mb-1">Titre</label>
+                        <input
+                            id="title_task"
+                            type="text"
+                            name="task"
+                            required
+                            placeholder="Ajouter une tache"
+                            className="input input-bordered w-full"
+                        />
+                    </div>
+
+                    <div>
+                        <label htmlFor="auteur" className="block text-white mb-1">Auteur</label>
+                        <select id="auteur" name="auteur" className="select select-bordered w-full">
+                            <option value="jeremy">Jérémy</option>
+                            <option value="pauline">Pauline</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label htmlFor="description" className="block text-white mb-1">Description</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows={4}
+                            className="textarea textarea-bordered w-full"
+                        />
+                    </div>
+
+                    <button type="submit" className="btn btn-primary mt-2">
+                        Ajouter
+                    </button>
+                </form>
+            </div>
         </div>
-
-    </form>
     )
 }
