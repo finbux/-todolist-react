@@ -36,7 +36,7 @@ function App() {
         <>
             <nav className="flex justify-center gap-6 mt-5 font-medium">
                 <Link to="/" className="hover:underline">Accueil</Link>
-                <Link to="/stats" className="hover:underline">Statistiques</Link>
+                <Link to="/Stats" className="hover:underline">Statistiques</Link>
             </nav>
 
             <Routes>
