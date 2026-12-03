@@ -16,6 +16,13 @@ function App() {
         localStorage.setItem('tasks', JSON.stringify(tasks))
     }, [tasks])
 
+    function toggleTodo(id) {
+        setTasks(
+            tasks.map(todo =>
+            todo.id === id ? { ...todo, done: !todo.done } : todo
+        ));
+    }
+
     const handleAddTask = (task) => {
 
         //const newTasks = [...tasks]
@@ -43,7 +50,7 @@ function App() {
             </nav>
 
             <Routes>
-                <Route path="/" element={<Home tasks={tasks} onRemoveTask={handleRemoveTask} onCleanerTask={vider} />} />
+                <Route path="/" element={<Home tasks={tasks} onRemoveTask={handleRemoveTask} onCleanerTask={vider} onToggle={toggleTodo} />} />
                 <Route path="/stats" element={<Stats tasks={tasks} />}/>
                 <Route path="/ajouter" element={<TaskForm handleAdd={handleAddTask}/> }/>
                 <Route path="/taches/:id" element={<TaskDetail tasks={tasks}/> } />

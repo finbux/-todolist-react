@@ -3,7 +3,7 @@ import { AnimatePresence } from "motion/react"
 import { Link } from "react-router"
 import { Plus, Trash2 } from "lucide-react"
 
-export default function Home({ tasks, onRemoveTask, onCleanerTask }) {
+export default function Home({ tasks, onRemoveTask, onCleanerTask, onToggle}) {
     return (
         <div className="flex justify-center mt-5 px-3">
             <div className="w-full max-w-md rounded-2xl p-6 bg-gradient-to-r from-violet-500 to-purple-500">
@@ -29,6 +29,7 @@ export default function Home({ tasks, onRemoveTask, onCleanerTask }) {
                                 <Tasks
                                     taskInfo={task}
                                     onClick={() => onRemoveTask(task.id)}
+                                    onToggle={onToggle}
                                     key={task.id}
                                 />
                             ))

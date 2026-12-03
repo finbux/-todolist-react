@@ -10,7 +10,7 @@ export default function TaskForm({ handleAdd }) {
         if (titleTask.trim() === '') return
 
         const id = crypto.randomUUID()
-        const task = { id, titleTask, auteur, description }
+        const task = { id, titleTask, auteur, description, done: false }
         handleAdd(task)
     }
 
