@@ -20,7 +20,7 @@ export default function Home({ tasks, onRemoveTask, onCleanerTask }) {
                     )}
                 </div>
 
-                <div className="flex flex-col gap-3 mt-5 text-center">
+                <div className="flex flex-col gap-3 mt-5 ">
                     <AnimatePresence>
                         {tasks.length === 0 ? (
                             <p className="text-white">Aucune tache en cours !</p>
