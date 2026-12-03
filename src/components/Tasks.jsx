@@ -1,10 +1,12 @@
 import { CircleX } from "lucide-react"
 import { motion } from 'motion/react'
 import { Link } from 'react-router'
+import {useState} from "react";
 
 export default function Tasks({ taskInfo, onClick, onToggle }) {
-
+    const [showConfirm, setShowConfirm] = useState(false)
     return (
+        <>
         <motion.div
             className="flex bg-base-200  rounded-2xl p-5 shadow shadow-zinc-700  transition-all duration-200
        hover:translate-x-1
@@ -26,10 +28,25 @@ export default function Tasks({ taskInfo, onClick, onToggle }) {
                 checked={Boolean(taskInfo.done)}
                 onChange={() => onToggle(taskInfo.id)}
             />
-            <button onClick={onClick}>
+            <button onClick={() => setShowConfirm(true)}>
                 <CircleX className="text-gray-400 hover:text-red-500 cursor-pointer" />
             </button>
-
         </motion.div>
+            {showConfirm && (
+                <div className="modal modal-open">
+                    <div className="modal-box">
+                        <h3 className="font-bold text-lg">Supprimer cette tache?</h3>
+                        <p className="py-4">Cette tache sera supprimée définitivement</p>
+                        <div className="modal-action">
+                            <form method="dialog">
+                                {/* if there is a button in form, it will close the modal */}
+                                <button className="btn btn-error" onClick={() => {onClick(taskInfo.id); setShowConfirm(false)}}>Valider</button>
+                                <button className="btn" onClick={() => setShowConfirm(false)}>Annuler</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </>
     )
 }
