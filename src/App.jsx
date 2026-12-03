@@ -10,6 +10,7 @@ function App() {
         const saved = localStorage.getItem("tasks")
         return saved ? JSON.parse(saved) : []
     })
+
     const navigate = useNavigate()
 
     useEffect(() => {

@@ -6,7 +6,7 @@ export default function Tasks({ taskInfo, onClick, onToggle }) {
 
     return (
         <motion.div
-            className="flex bg-purple-100  rounded-2xl p-5 shadow shadow-zinc-700  transition-all duration-200
+            className="flex bg-base-200  rounded-2xl p-5 shadow shadow-zinc-700  transition-all duration-200
        hover:translate-x-1
       "
             initial={{ opacity: 0, y: -10 }}
