@@ -1,16 +1,21 @@
 import { Link } from 'react-router'
 import { ArrowLeft } from 'lucide-react'
+import type { Task } from '../types'
 
-export default function TaskForm({ handleAdd }) {
-    const handleSubmit = async (formData) => {
-        const titleTask = formData.get('task')
-        const auteur = formData.get('auteur')
-        const description = formData.get('description')
+type TaskFormProps = {
+    handleAdd: (task: Task) => void
+}
+
+export default function TaskForm({ handleAdd } : TaskFormProps ) {
+    const handleSubmit =  (formData:FormData) => {
+        const titleTask = String(formData.get('task') ?? '')
+        const auteur = String(formData.get('auteur') ?? '')
+        const description = String(formData.get('description') ?? '')
 
         if (titleTask.trim() === '') return
 
         const id = crypto.randomUUID()
-        const task = { id, titleTask, auteur, description, done: false }
+        const task: Task = { id, titleTask, auteur, description, done: false }
         handleAdd(task)
     }
 

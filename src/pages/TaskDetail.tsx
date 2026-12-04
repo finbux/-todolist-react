@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router"
 import { ArrowLeft } from "lucide-react"
+import type { Task } from "../types"
 
-export default function TaskDetail({ tasks }) {
+export default function TaskDetail({ tasks }: { tasks: Task[] } ) {
     const { id } = useParams()
     const task = tasks.find(t => t.id === id)
 

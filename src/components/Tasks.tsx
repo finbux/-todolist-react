@@ -1,9 +1,15 @@
 import { CircleX } from "lucide-react"
 import { motion } from 'motion/react'
 import { Link } from 'react-router'
-import {useState} from "react";
+import {useState} from "react"
+import type { Task } from '../types'
 
-export default function Tasks({ taskInfo, onClick, onToggle }) {
+type TasksProps = {
+    taskInfo: Task
+    onClick: (id:string) => void
+    onToggle: (id:string) => void
+}
+export default function Tasks({ taskInfo, onClick, onToggle } : TasksProps) {
     const [showConfirm, setShowConfirm] = useState(false)
     return (
         <>

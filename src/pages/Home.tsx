@@ -1,10 +1,18 @@
-import Tasks from "../components/Tasks.jsx"
+import Tasks from "../components/Tasks.js"
 import { AnimatePresence } from "motion/react"
 import { Link } from "react-router"
 import { Plus, Trash2 } from "lucide-react"
+import type { Task } from '../types'
 import {useState} from "react";
 
-export default function Home({ tasks, onRemoveTask, onCleanerTask, onToggle}) {
+type HomeProps = {
+    tasks: Task[]
+    onRemoveTask: (id: string) => void
+    onCleanerTask:()=>void
+    onToggle: (id: string) => void
+}
+
+export default function Home({ tasks, onRemoveTask, onCleanerTask, onToggle} :HomeProps) {
     const [filter, setFilter] = useState("")
     const [showConfirm, setShowConfirm] = useState(false)
 
@@ -18,14 +26,17 @@ export default function Home({ tasks, onRemoveTask, onCleanerTask, onToggle}) {
     const taskDo = tasks.length - taskDone
 
     let emptyMessage = "Aucune tâche pour l'instant."
+
     if (tasks.length > 0) {
-        emptyMessage = filter === 'notok'
-            ? "Toutes les tâches sont terminées !"
-            : "Aucune tâche terminée."
+        if (filter === 'notok') {
+            emptyMessage = "Toutes les tâches sont terminées !"
+        } else {
+            emptyMessage = "Aucune tâche terminée."
+        }
     }
     return (
         <div className="flex justify-center mt-5 px-3">
-            <div className="w-full max-w-md rounded-2xl p-6 bg-linear-to-r from-violet-500 to-purple-500 overflow-guard">
+            <div className="w-full max-w-md rounded-2xl p-6 bg-linear-to-r from-violet-500 to-purple-500 overflow-guard border-b-4 border-purple-800 shadow-base-200">
                 <h1 className="text-4xl font-bold text-white mb-4">Mes tâches</h1>
 
                 <div className="flex gap-3">
